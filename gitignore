@@ -1,0 +1,53 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Optuna SQLite databases & ML model binaries
+artifact/history_optuna/*.db
+artifact/history_optuna/*.db-journal
+artifact/models/*.joblib
+artifact/models/*.pkl
+*.db
+*.sqlite3
+
+# Uncomment the line below if you do not want to track generated plots
+# artifact/plots/*.png
+
+# Uncomment the line below if you do not want to track raw datasets
+# dataset/*.xlsx
+# dataset/*.csv
