@@ -5,12 +5,16 @@ An end-to-end machine learning and exploratory data analysis (EDA) project on th
 ## Project Structure
 
 ```
-
-│   dataset/
+├── dataset/
 │   └── ENB2012_data.xlsx
 ├── source/
-│   └── energy_efficiency.py
-│   notebook/
+│   ├── config.py
+│   ├── data_loader.py
+│   ├── eda.py
+│   ├── main.py
+│   ├── model.py
+│   └── tuning.py
+├── notebook/
 │   └── energy_efficiency.ipynb
 ├── artifact/
 │   ├── plots/
@@ -32,7 +36,6 @@ An end-to-end machine learning and exploratory data analysis (EDA) project on th
 │       └── SVR_Cooling.joblib
 ├── .gitignore
 └── README.md
-
 ```
 
 ## Dataset Overview & Descriptive Statistics
@@ -101,13 +104,13 @@ Using baseline `KNeighborsRegressor` models scored with `neg_mean_squared_error`
 
 | Index | Feature | Heating Importance Score | Cooling Importance Score | Decision | 
 | ----- | ----- | ----- | ----- | ----- | 
-| 0 | `Relative_Compactness` | -0.0007 | 0.0187 | **Dropped** |
-| 1 | `Surface_Area` | **113.2907** | **112.3930** | Retained |
-| 2 | `Wall_Area` | **15.3379** | **16.5403** | Retained |
-| 3 | `Roof_Area` | 0.5027 | 0.6871 | **Dropped** |
-| 4 | `Overall_Height` | 0.0000 | 0.0000 | Retained* |
-| 5 | `Orientation` | 0.1384 | 2.9516 | Retained |
-| 6 | `Glazing_Area` | 3.9949 | 2.4278 | Retained |
+| 0 | `Relative_Compactness` | -0.0007 | 0.0187 | **Dropped** | 
+| 1 | `Surface_Area` | **113.2907** | **112.3930** | Retained | 
+| 2 | `Wall_Area` | **15.3379** | **16.5403** | Retained | 
+| 3 | `Roof_Area` | 0.5027 | 0.6871 | **Dropped** | 
+| 4 | `Overall_Height` | 0.0000 | 0.0000 | Retained* | 
+| 5 | `Orientation` | 0.1384 | 2.9516 | Retained | 
+| 6 | `Glazing_Area` | 3.9949 | 2.4278 | Retained | 
 | 7 | `Glazing_Area_Distribution` | 3.4248 | 4.1415 | Retained |
 
 *\*`Overall_Height` registers 0.0 under unscaled KNN because larger-scale area features dominate Euclidean distances; due to its \~0.89–0.90 correlation with both loads, it is retained in the final 6-feature pipeline, while `Relative_Compactness` and `Roof_Area` are dropped to eliminate multicollinearity.*
@@ -171,12 +174,12 @@ pip install pandas numpy scikit-learn matplotlib seaborn optuna openpyxl joblib 
 
 ```
 
-Ensure `dataset/ENB2012_data.xlsx` and the output directories (`artifact/plots`, `artifact/models`, `artifact/history_optuna`) exist, then run either the script or the Jupyter notebook:
+Ensure `dataset/ENB2012_data.xlsx` and the output directories (`artifact/plots`, `artifact/models`, `artifact/history_optuna`) exist, then run either the modular pipeline or the Jupyter notebook:
 
 ```
-# Run Python script
+# Run modular Python pipeline
 cd source
-python energy_efficiency.py
+python main.py
 
 # Or launch the Jupyter Notebook
 cd notebook
